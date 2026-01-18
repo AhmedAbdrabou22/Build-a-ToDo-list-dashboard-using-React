@@ -56,11 +56,11 @@ Deploying_Service:
     # - mkdir dist
 
     - echo "Copying new build files..."
-    # - cp -r ../$ARTIFACTS_DIR/* ./dist/
-    # - ls -al ./dist
+    - cp -r ../$ARTIFACTS_DIR/* ./dist/
+    - ls -al ./dist
     - cp -r ../$ARTIFACTS_DIR/* .
     # - cp -r $CI_PROJECT_DIR/.htaccess .
-    - cp -r $CI_PROJECT_DIR/* . 
+    # - cp -r $CI_PROJECT_DIR/* . 
     - ls -al
     - git config user.email "$SERVICE@pipeline"
     - git config user.name "$SERVICE"
