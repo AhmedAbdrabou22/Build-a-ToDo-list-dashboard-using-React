@@ -1,0 +1,72 @@
+stages:
+  - build
+  - deploy
+
+image: public.ecr.aws/n8t6e9l8/base-image:v2
+
+variables:
+  BUILD_DIR: dist
+  ARTIFACTS_DIR: build_output
+  TARGET_REPO: https://REPO_USERNAME:$REPO_PASSWORD@$PROJECT_URL
+  TARGET_FOLDER: admin-portal-front
+  SERVICE: dashbourd-store
+
+Building_Service:
+  stage: build
+  image: node:20-alpine
+  before_script:
+    - echo "Installing dependencies..."
+    - npm install --legacy-peer-deps
+  script:
+    - echo "Running build..."
+    - npm run build
+    - mkdir -p $ARTIFACTS_DIR
+    - ls ./dist
+    - cp -r $BUILD_DIR/* $ARTIFACTS_DIR/
+    - ls -al $ARTIFACTS_DIR
+  artifacts:
+    paths:
+      - $ARTIFACTS_DIR/
+    expire_in: 1 hour
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "dev"'
+  retry: 2
+
+Deploying_Service:
+  stage: deploy
+  image: public.ecr.aws/n8t6e9l8/micro:v2
+  needs:
+    - job: Building_Service
+      artifacts: true
+  script:
+
+    # Git identity setup
+    - git config user.email "$SERVICE@pipeline"
+    - git config user.name "$SERVICE"
+
+    - echo "Cloning target project..."
+    - git clone "$TARGET_REPO"
+    - cd "$TARGET_FOLDER" || exit 1
+
+    - git checkout "$CI_COMMIT_BRANCH"
+    - git pull
+
+    # - echo "Clearing old dist files..."
+    # - rm -rf dist
+    # - mkdir dist
+
+    - echo "Copying new build files..."
+    # - cp -r ../$ARTIFACTS_DIR/* ./dist/
+    # - ls -al ./dist
+    - cp -r ../$ARTIFACTS_DIR/* .
+    - cp -r $CI_PROJECT_DIR/.htaccess .
+    - ls -al
+    - git config user.email "$SERVICE@pipeline"
+    - git config user.name "$SERVICE"
+    - echo "Committing changes..."
+    - git add .
+    - git commit -m "Update dist from $CI_PROJECT_NAME on $CI_COMMIT_SHORT_SHA" || echo "No changes to commit"
+    - git push -uf  origin "$CI_COMMIT_BRANCH"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "dev"'
+  retry: 2
