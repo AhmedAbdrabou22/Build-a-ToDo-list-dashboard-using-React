@@ -51,9 +51,9 @@ Deploying_Service:
     - git checkout "$CI_COMMIT_BRANCH"
     - git pull
 
-    # - echo "Clearing old dist files..."
-    # - rm -rf dist
-    # - mkdir dist
+    - echo "Clearing old dist files..."
+    - rm -rf dist
+    - mkdir dist
 
     - echo "Copying new build files..."
     - cp -r ../$ARTIFACTS_DIR/* ./dist/
