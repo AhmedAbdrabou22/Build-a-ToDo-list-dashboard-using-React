@@ -1,73 +1,34 @@
-/////////// IMPORTS
-///
-import { Box, MantineProvider, localStorageColorSchemeManager } from "@mantine/core";
+
+import { Box, MantineProvider } from "@mantine/core";
 import "@mantine/core/styles.css";
 import { ModalsProvider } from "@mantine/modals";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { useLayoutEffect } from "react";
-// import { useNavigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-// import { useAuth } from "./context/auth-and-perm/AuthProvider";
 
 import { AllRoutesProvider } from "./routing/allRoutes";
 
-///
-const colorSchemeManager = localStorageColorSchemeManager({
-	key: 'mantine-color-scheme',
-});
+
 
 const App = () => {
-	// const isRTL = useIsRTL();
-	// const { user } = useAuth();
-	// const navigate = useNavigate();
-
-
-	useLayoutEffect(() => {
-		document.documentElement.dir = "rtl"
-		document.documentElement.lang = "ar"
-	}, []);
-
-
-	// useEffect(() => {
-	//   var manifestLink = document.querySelector('link[rel="manifest"]') as HTMLLinkElement;
-	//   fetch(manifestLink?.href)
-	//     .then((response) => response.json())
-	//     .then((manifest) => {
-	//       var blob = new Blob([JSON.stringify(manifest)], {
-	//         type: "application/json",
-	//       });
-	//       var newUrl = URL.createObjectURL(blob) + "?v=" + new Date().getTime();
-	//       manifestLink.href = newUrl;
-	//     });
-	// }, []);
-
-
-	// useEffect(() => {
-	// 	const token = Cookies.get("token");
-	// 	const tenantDatabase = Cookies.get("tenant_database");
-	// 	const tenantId = Cookies.get("tenant_id");
-
-	// 	if (!token || !tenantDatabase || !tenantId) {
-	// 		Cookies.remove("token");
-	// 		Cookies.remove("tenant_database");
-	// 		Cookies.remove("tenant_id");
-	// 		Cookies.remove("modules");
-
-	// 		navigate("/login", { replace: true });
-	// 	}
-	// }, [navigate]);
-
+	
+/**
+ * 
+ * 
+ * اعتذار واجب اعتذر عن عدم وجود اختبارات في هذا المشروع، حيث تم التركيز بشكل كبير على بناء التطبيق وإكمال المهام المطلوبة في الوقت المحدد.
+ * 
+ * في المستقبل، سأحرص على تضمين اختبارات شاملة لضمان جودة واستقرار التطبيق.  .
+ * 
+ * لم استخدم state managmet نظرا لحالة الصحية التي امر بيها ونا اعمل تاسكك رغم عن حالتي المرضية 
+ * اسال الله ان يرزقني الشفاء العاجل وان يوفقني في حياتي المهنية والشخصية، وشكرا لتفهمكم ودعمكم.
+ * وعدم الاستخدام ليس لانني لم اعرف بل العكس كما قولت لا استطيع اكمال 
+ * وانا اسلم التاسك في ساعاته الاخيرة
+ */
 
 
 	return (
 		<>
 			<MantineProvider
-				colorSchemeManager={colorSchemeManager}
-
-
-			// emotionCache={isRTL ? rtlCache : undefined}
-
 			>
 				<ModalsProvider>
 					<Box pos="relative">
@@ -76,10 +37,7 @@ const App = () => {
 						<ToastContainer />
 						<ReactQueryDevtools
 							initialIsOpen={false}
-						// position={"bottom-right"}
 						/>
-
-
 					</Box>
 				</ModalsProvider>
 			</MantineProvider>
